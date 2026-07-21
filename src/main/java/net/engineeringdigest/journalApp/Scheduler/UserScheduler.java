@@ -4,11 +4,12 @@ import net.engineeringdigest.journalApp.cache.AppCache;
 import net.engineeringdigest.journalApp.entity.JournalEntry;
 import net.engineeringdigest.journalApp.entity.User;
 import net.engineeringdigest.journalApp.enums.Sentiment;
-import net.engineeringdigest.journalApp.repository.UserRepository;
+import net.engineeringdigest.journalApp.model.SentimentData;
 import net.engineeringdigest.journalApp.repository.UserRepositoryImpl;
 import net.engineeringdigest.journalApp.service.EmailService;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -31,8 +32,12 @@ public class UserScheduler {
     @Autowired
     private AppCache appCache;
 
+    @Autowired
+    private KafkaTemplate<String, SentimentData> kafkaTemplate;
+
     @Scheduled(cron = "0 0 9 * * ?") // This cron expression means every day at 9 AM
 
+//    @Scheduled(fixedRate = 10000) // this send every 10 second
 //    @Scheduled(cron = "0 0/1 * * * ?") // This cron expression means every minute
 
     public void fetchUsersAnsSendSaMail(){
@@ -46,7 +51,6 @@ public class UserScheduler {
                 if(sentiment != null)
                     sentimentCount.put(sentiment, sentimentCount.getOrDefault(sentiment, 0) + 1);
             }
-
             Sentiment mostFrequentSentiment = null;
             int maxCount = 0;
             for(Map.Entry<Sentiment, Integer> entry : sentimentCount.entrySet()){
@@ -57,13 +61,14 @@ public class UserScheduler {
             }
 
             if (mostFrequentSentiment != null) {
-                emailService.sendEmail(user.getEmail(), "sentiment for past 7 days", mostFrequentSentiment.toString());
+                SentimentData sentimentData = SentimentData.builder().email(user.getEmail()).
+                        sentiment("sentiment for last 7 days " + mostFrequentSentiment).build();
+                kafkaTemplate.send("weekly-sentiments" ,  sentimentData.getEmail(), sentimentData);
             }
         }
     }
-
-    @Scheduled(cron = "0 0/10 * * * ?") // This cron expression means every 10 minutes
-    public void clearAppCache(){
-        appCache.init();
-    }
+//    @Scheduled(cron = "0 0/10 * * * ?") // This cron expression means every 10 minutes
+//    public void clearAppCache(){
+//        appCache.init();
+//    }
 }

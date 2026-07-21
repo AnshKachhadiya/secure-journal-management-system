@@ -1,4 +1,4 @@
-package net.engineeringdigest.journalApp.modell;
+package net.engineeringdigest.journalApp.model;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
