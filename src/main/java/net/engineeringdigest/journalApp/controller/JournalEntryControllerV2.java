@@ -42,6 +42,7 @@ public class JournalEntryControllerV2 {
     @PostMapping
     public ResponseEntity<JournalEntry> createEntry(@RequestBody JournalEntry myEntry) {
         try{
+
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
             String userName = authentication.getName();
             journalEntryService.saveEntry(myEntry, userName);
@@ -100,6 +101,9 @@ public class JournalEntryControllerV2 {
                 old.setContent(newEntry.getContent() != null && !newEntry.getContent().equals("")
                         ? newEntry.getContent()
                         : old.getContent());
+                old.setSentiment(newEntry.getSentiment() != null && !newEntry.getSentiment().equals("")
+                        ? newEntry.getSentiment()
+                        : old.getSentiment());
                 journalEntryService.saveEntry(old);
                 return new ResponseEntity<>(old, HttpStatus.OK);
             }

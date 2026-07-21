@@ -1,4 +1,5 @@
 package net.engineeringdigest.journalApp.controller;
+import net.engineeringdigest.journalApp.cache.AppCache;
 import net.engineeringdigest.journalApp.entity.User;
 import net.engineeringdigest.journalApp.service.UserService;
 import org.bson.types.ObjectId;
@@ -17,6 +18,9 @@ public class AdminController {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private AppCache appCache;
 
     @GetMapping("/all-users")
     public ResponseEntity<?> getAllUsers(){
@@ -37,4 +41,11 @@ public class AdminController {
         userService.deleteById(myid);
         return new ResponseEntity<>("admin is deleted succesfully",HttpStatus.OK);
     }
+
+    @GetMapping("/clear-app-cache")
+    public ResponseEntity<String> clearAppCache() {
+        appCache.init();
+        return ResponseEntity.ok("Cache Reloaded");
+    }
+
 }
