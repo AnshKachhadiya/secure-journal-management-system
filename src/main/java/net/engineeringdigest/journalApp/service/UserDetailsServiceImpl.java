@@ -7,9 +7,14 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 
 @Component
+/*a componenet je che e only service class ma j use krvnu hoy che but ani krta better che @Service
+* use krie necause jyre apde kok ne file sent krie project to ene khbr pde k na a sevice class che and
+* ama j buisness logic hoy che main code nu */
+@Service
 public class UserDetailsServiceImpl implements UserDetailsService {
 
     @Autowired

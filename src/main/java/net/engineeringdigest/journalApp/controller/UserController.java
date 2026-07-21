@@ -1,8 +1,10 @@
 package net.engineeringdigest.journalApp.controller;
 
+import net.engineeringdigest.journalApp.api.response.WeatherResponse;
 import net.engineeringdigest.journalApp.entity.User;
 import net.engineeringdigest.journalApp.repository.UserRepository;
 import net.engineeringdigest.journalApp.service.UserService;
+import net.engineeringdigest.journalApp.service.WeatherService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,6 +15,9 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/user")
 public class UserController {
+
+    @Autowired
+    private WeatherService weatherService;
 
     @Autowired
     private UserService userService;
@@ -40,4 +45,27 @@ public class UserController {
         return new ResponseEntity<>("Journal Deleted Successfully",HttpStatus.OK);
 
     }
+
+    @GetMapping
+    public ResponseEntity<?> greetings() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        WeatherResponse weatherResponse = weatherService.getWeather("Ahmedabad");
+        String greeting = "";
+        if (weatherResponse != null) {
+            greeting = ", weather feels like " + weatherResponse.getCurrent().getTemp_c() + "°C";
+        }
+        return new ResponseEntity<>("Hello, what are you doing " + authentication.getName()
+                + greeting , HttpStatus.OK);
+    }
 }
+
+
+
+
+
+
+
+
+
+
+
