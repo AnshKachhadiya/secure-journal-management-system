@@ -12,7 +12,11 @@ target/
 .settings
 .springBeans
 .sts4-cache
-*.yml
+
+# Ignore only local configuration
+src/main/resources/application-dev.yml
+src/main/resources/application-prod.yml
+#*.yml
 *.log
 ### IntelliJ IDEA ###
 .idea
