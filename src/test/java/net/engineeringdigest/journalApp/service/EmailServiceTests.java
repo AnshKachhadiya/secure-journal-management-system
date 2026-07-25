@@ -13,7 +13,7 @@ public class EmailServiceTests {
     @Test
     public void testSendEmail() {
         // You can replace these values with actual test values
-        emailService.sendEmail("test@gmail.com",
+        emailService.sendEmail("ram123@gmail.com",
                 "testing java mail how to send email from spring boot",
                 "This is a test email sent from the EmailServiceTests class.");
     }
