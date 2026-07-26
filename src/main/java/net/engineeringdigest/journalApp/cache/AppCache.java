@@ -32,4 +32,5 @@ public class AppCache {
             appCache.put(configJournalAppEntity.getKey(), configJournalAppEntity.getValue());
         }
     }
+
 }
