@@ -65,7 +65,7 @@ public class GoogleAuthController {
             params.add("client_id", clientId);
             params.add("client_secret", clientSecret);
             params.add("grant_type", "authorization_code");
-            params.add("redirect_uri", "http://localhost:8080/journal/auth/google/callback");
+            params.add("redirect_uri", "your redirect uri");
 
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
