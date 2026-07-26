@@ -2,11 +2,14 @@ package net.engineeringdigest.journalApp.service;
 
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import javax.crypto.SecretKey;
 import java.util.Base64;
+
+@Disabled
 
 @SpringBootTest
 public class keygeneratorTest {

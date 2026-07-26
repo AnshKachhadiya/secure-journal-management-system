@@ -1,7 +1,9 @@
 package net.engineeringdigest.journalApp.controller;
 
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
+import net.engineeringdigest.journalApp.dto.UserDTO;
 import net.engineeringdigest.journalApp.entity.User;
 import net.engineeringdigest.journalApp.service.UserDetailsServiceImpl;
 import net.engineeringdigest.journalApp.service.UserService;
@@ -17,6 +19,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @Slf4j
 @RequestMapping("/public")
+@Tag(name = "Public APIs")
 public class  PublicController {
 
     @Autowired
@@ -32,14 +35,35 @@ public class  PublicController {
     private JwtUtil jwtUtil;
 
 
+
+
     @GetMapping("/health-check")
     public String healthcheck() {
         return "OK";
     }
 
     @PostMapping("/signup")
-    public void signup(@RequestBody User user){
-        userService.saveNewUser(user);
+    public ResponseEntity<String> signup(@RequestBody UserDTO user) {
+
+        // for swagger ui
+//        log.info("Swagger UI for testing : http://localhost:8080/journal/swagger-ui/index.html");
+
+        try{
+            User newUser = new User();
+            newUser.setEmail(user.getEmail());
+            newUser.setUserName(user.getUserName());
+            newUser.setPassword(user.getPassword());
+            newUser.setSentimentAnalysis(user.isSentimentAnalysis());
+            userService.saveNewUser(newUser);
+
+            log.info("User {} has been signed up", user.getUserName());
+
+            return ResponseEntity.ok("user registered successfully" +  HttpStatus.OK);
+
+        } catch (Exception e){
+            log.error("error is generated while signing up {}", e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
     }
 
     @PostMapping("/login")

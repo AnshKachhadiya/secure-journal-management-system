@@ -63,12 +63,23 @@ public class UserScheduler {
             if (mostFrequentSentiment != null) {
                 SentimentData sentimentData = SentimentData.builder().email(user.getEmail()).
                         sentiment("sentiment for last 7 days " + mostFrequentSentiment).build();
-//                kafkaTemplate.send("weekly-sentiments" ,  sentimentData.getEmail(), sentimentData);
+                try{
+
+//                    kafkaTemplate.send("weekly-sentiments" ,  sentimentData.getEmail(), sentimentData);
+                } catch (Exception e){
+
+                    /* a kafka fallback che apdi pase kafka cloud nu free version che etle time
+                        expired thy jai etle a fallback lgdu che jethi mail topan sent thy.
+                    */
+//                    emailService.sendEmail(sentimentData.getEmail(), "sentiment for previous week", sentimentData.getSentiment());
+
+                }
+
             }
         }
     }
-//    @Scheduled(cron = "0 0/10 * * * ?") // This cron expression means every 10 minutes
-//    public void clearAppCache(){
-//        appCache.init();
-//    }
+    @Scheduled(cron = "0 0/10 * * * ?") // This cron expression means every 10 minutes
+    public void clearAppCache(){
+        appCache.init();
+    }
 }
